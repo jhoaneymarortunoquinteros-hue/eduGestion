@@ -7,6 +7,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "db:cloud": "node scripts/load-schema.js",
+    "db:verify": "node scripts/verify-users-neon.js",
+    "db:ping": "node scripts/test-neon.js",
     "db:up": "docker compose up -d db",
     "db:migrate": "docker compose exec -T db psql -U postgres -d proyecto_si1_db -f /docker-entrypoint-initdb.d/02_align_ciclo2.sql && docker compose exec -T db psql -U postgres -d proyecto_si1_db -f /docker-entrypoint-initdb.d/03_asistencia_pagos_inventario.sql && docker compose exec -T db psql -U postgres -d proyecto_si1_db -f /docker-entrypoint-initdb.d/04_demo_data.sql && docker compose exec -T db psql -U postgres -d proyecto_si1_db -f /docker-entrypoint-initdb.d/05_estudiante_estado_inactivo.sql",
     "db:local:start": "pg_ctl -D .pgdata -l .pgdata/server.log -o \"-p 5433 -k /tmp\" start",
