@@ -61,7 +61,7 @@ export function SeguimientoRiesgoPage() {
   }, [load]);
 
   const handleVerDetalle = useCallback((id: number) => {
-    router.push(`/dashboard/estudiantes/${id}`);
+    router.push(`/dashboard/expedientes?id=${id}`);
   }, [router]);
 
   const estadoClase = (nivel: string) => {

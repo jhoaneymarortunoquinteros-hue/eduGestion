@@ -65,7 +65,7 @@ export function BusquedaGlobal() {
     if (item.tipo === "estudiantes") {
       router.push(`/dashboard/estudiantes`);
     } else if (item.tipo === "cursos") {
-      router.push(`/dashboard/cursos/${item.id}`);
+      router.push(`/dashboard/cursos?id=${item.id}`);
     } else if (item.tipo === "materias") {
       router.push(`/dashboard/materias`);
     } else if (item.tipo === "pagos") {

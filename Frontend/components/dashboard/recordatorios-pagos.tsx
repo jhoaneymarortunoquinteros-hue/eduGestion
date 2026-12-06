@@ -66,7 +66,7 @@ export function RecordatoriosPagosPage() {
   }, [load]);
 
   const handleVerPago = useCallback(async (id: number) => {
-    router.push(`/dashboard/pagos/${id}`);
+    router.push(`/dashboard/pagos?id=${id}`);
   }, [router]);
 
   return (

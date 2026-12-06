@@ -57,7 +57,7 @@ export function AlertasAsistenciaPage() {
   }, [load]);
 
   const handleVerDetalle = async (id: number) => {
-    router.push(`/dashboard/estudiantes/${id}`);
+    router.push(`/dashboard/expedientes?id=${id}`);
   };
 
   return (

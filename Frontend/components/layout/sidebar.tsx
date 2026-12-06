@@ -186,7 +186,7 @@ const navItems: NavItem[] = [
       },
       {
         title: "Solicitudes",
-        href: "/dashboard/solicitudes",
+        href: "/dashboard/solicitudes-administrativas",
         icon: ClipboardList,
         roles: [1, 2, 4],
       },
@@ -198,7 +198,7 @@ const navItems: NavItem[] = [
       },
       {
         title: "Personal",
-        href: "/dashboard/personal",
+        href: "/dashboard/usuarios/docentes",
         icon: UserCog,
         roles: [2, 3, 4],
       },
@@ -256,7 +256,7 @@ const navItems: NavItem[] = [
       },
       {
         title: "Riesgo Académico",
-        href: "/dashboard/riesgo-academico",
+        href: "/dashboard/seguimiento-riesgo",
         icon: AlertCircle,
         roles: [1, 2, 3],
       },
