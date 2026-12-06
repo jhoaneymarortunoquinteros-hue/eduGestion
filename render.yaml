@@ -1,0 +1,37 @@
+# Configuración de Render (Blueprint)
+# Al conectar el repo, Render leerá este archivo y creará el servicio del backend.
+# La base de datos NO está aquí: se usa Neon (plan gratuito) por separado.
+services:
+  - type: web
+    name: edugestion-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Obligatorio: cadena de conexión de Neon (se configura en el dashboard)
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # URL del frontend en Vercel, separada por comas si hay varias
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      # Opcionales
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-2.5-flash"
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_CURRENCY
+        value: "usd"
