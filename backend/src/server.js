@@ -101,14 +101,14 @@ app.use("/api/inventario/solicitudes", solicitudMaterialRoutes);
 app.use("/api/me", estudianteMeRoutes);
 app.use("/api/estado-cuenta", estadoCuentaRoutes);
 app.use("/api/avisos", avisoRoutes);
-/* app.use("/api/notificaciones", notificationRoutes); */
+app.use("/api/notificaciones", notificationRoutes);
 app.use("/api/busqueda", searchRoutes);
-/* app.use("/api/asistencias/alertas", asistenciaAlertasRoutes); */
-/* app.use("/api/pagos/recordatorios", pagoRecordatorioRoutes); */
-/* app.use("/api/calendario", calendarioRoutes); */
-/* app.use("/api/portal/estudiante", portalEstudianteRoutes); */
-/* app.use("/api/incidencias", incidenciaRoutes); */
-/* app.use("/api/solicitudes-administrativas", solicitudAdministrativaRoutes); */
+app.use("/api/asistencias/alertas", asistenciaAlertasRoutes);
+app.use("/api/pagos/recordatorios", pagoRecordatorioRoutes);
+app.use("/api/calendario", calendarioRoutes);
+app.use("/api/portal/estudiante", portalEstudianteRoutes);
+app.use("/api/incidencias", incidenciaRoutes);
+app.use("/api/solicitudes-administrativas", solicitudAdministrativaRoutes);
 /* app.use("/api/riesgo-academico", riesgoAcademicoRoutes); */
 app.use("/api/reportes", reporteRoutes);
 app.use("/api/chatbot", chatbotRoutes);

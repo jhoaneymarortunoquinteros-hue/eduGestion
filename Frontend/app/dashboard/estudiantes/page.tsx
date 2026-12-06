@@ -232,7 +232,6 @@ export default function EstudiantesPage() {
             </div>
           </CardHeader>
           <CardContent>
-            {load()}
             <EstudiantesTable
               onEdit={openEdit}
               onDelete={() => console.log("delete")}

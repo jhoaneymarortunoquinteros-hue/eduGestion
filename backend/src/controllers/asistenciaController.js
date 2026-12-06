@@ -118,4 +118,60 @@ const getEstudiantesConAlertas = async (req, res) => {
   }
 };
 
-module.exports = { checkAsistenciaAlertas, getEstudiantesConAlertas };
+/**
+ * CU-N04 — Obtener cursos con datos de asistencia
+ * Lista los cursos que tienen asistencia registrada.
+ */
+const getCursosAsistencia = async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT DISTINCT c.id_curso, c.nombre, c.codigo
+      FROM curso c
+      JOIN asistencia a ON a.id_curso = c.id_curso
+      WHERE c.estado = 'activo'
+      ORDER BY c.nombre
+    `);
+    res.json(result.rows);
+  } catch (error) {
+    console.error('Error en getCursosAsistencia:', error);
+    res.status(500).json({ message: 'Error al obtener cursos con asistencia', error: error.message });
+  }
+};
+
+/**
+ * CU-N04 — Obtener datos de una asistencia específica por curso y estudiante
+ * Retorna la información de una asistencia concreta.
+ */
+const getAsistenciaCurso = async (req, res) => {
+  try {
+    const { id_curso, id_estudiante } = req.params;
+    const result = await pool.query(
+      `SELECT a.* FROM asistencia a WHERE a.id_curso = $1 AND a.id_estudiante = $2`,
+      [id_curso, id_estudiante]
+    );
+    res.json(result.rows.length > 0 ? result.rows[0] : { message: 'No se encontró asistencia' });
+  } catch (error) {
+    console.error('Error en getAsistenciaCurso:', error);
+    res.status(500).json({ message: 'Error al obtener asistencia', error: error.message });
+  }
+};
+
+/**
+ * CU-N04 — Registrar nueva asistencia
+ * Permite registrar una nueva asistencia para un estudiante en un curso.
+ */
+const registrarAsistencia = async (req, res) => {
+  try {
+    const { id_estudiante, id_curso, fecha, estado, observaciones } = req.body;
+    const result = await pool.query(
+      `INSERT INTO asistencia (id_estudiante, id_curso, fecha, estado, observaciones) VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+      [id_estudiante, id_curso, fecha, estado, observaciones]
+    );
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.error('Error en registrarAsistencia:', error);
+    res.status(500).json({ message: 'Error al registrar asistencia', error: error.message });
+  }
+};
+
+module.exports = { checkAsistenciaAlertas, getEstudiantesConAlertas, getCursosAsistencia, getAsistenciaCurso, registrarAsistencia };
